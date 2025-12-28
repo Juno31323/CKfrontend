@@ -1,0 +1,344 @@
+/* 폰트 가져오기 (구글 폰트: Noto Sans KR) */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+/* CSS 변수 설정 (로고 색상 기반) */
+:root {
+    --primary-blue: #005EB8; /* 로고의 파란색과 유사 */
+    --primary-orange: #F58220; /* 로고의 번개색과 유사 */
+    --secondary-blue: #004a91; /* 더 진한 파란색 (호버용) */
+    --secondary-orange: #d96e16; /* 더 진한 오렌지색 (호버용) */
+    --text-dark: #333333;
+    --text-gray: #666666;
+    --bg-light: #f8f9fa;
+    --white: #ffffff;
+}
+
+/* 기본 리셋 및 스타일 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 유틸리티 클래스 */
+.text-orange { color: var(--primary-orange); }
+.text-center { text-align: center; }
+.bg-light { background-color: var(--bg-light); }
+.bg-blue { background-color: var(--primary-blue); }
+.text-white { color: var(--white); }
+.mt-20 { margin-top: 20px; }
+.section-padding { padding: 80px 0; }
+
+/* 버튼 스타일 */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-orange {
+    background-color: var(--primary-orange);
+    color: var(--white);
+}
+
+.btn-orange:hover {
+    background-color: var(--secondary-orange);
+}
+
+.btn-blue {
+    background-color: var(--primary-blue);
+    color: var(--white);
+}
+
+.btn-blue:hover {
+    background-color: var(--secondary-blue);
+}
+
+.btn-outline-white {
+    border: 2px solid var(--white);
+    color: var(--white);
+}
+
+.btn-outline-white:hover {
+    background-color: var(--white);
+    color: var(--primary-blue);
+}
+
+.btn-large {
+    padding: 15px 30px;
+    font-size: 1.1rem;
+}
+
+/* 헤더 스타일 */
+#main-header {
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo img {
+    max-height: 50px; /* 로고 크기 조절 */
+}
+
+.main-nav ul {
+    display: flex;
+}
+
+.main-nav ul li {
+    margin-left: 30px;
+}
+
+.main-nav ul li a {
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.main-nav ul li a:hover {
+    color: var(--primary-blue);
+}
+
+.mobile-menu-toggle {
+    display: none; /* 데스크탑에서는 숨김 */
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* 히어로 섹션 스타일 */
+#hero {
+    position: relative;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    color: var(--white);
+    background-color: #333; /* 이미지 로딩 전 배경색 */
+    /* 실제 구현 시 배경 이미지 추가: url('images/hero-bg.jpg') */
+    background-size: cover;
+    background-position: center;
+}
+
+/* 배경 어둡게 처리 (텍스트 가독성 확보) */
+.hero-bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* 검은색 반투명 레이어 */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2; /* 오버레이 위에 표시 */
+}
+
+#hero h2 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+#hero p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.hero-btns .btn {
+    margin-right: 10px;
+}
+
+/* 섹션 타이틀 공통 */
+.section-title {
+    margin-bottom: 50px;
+}
+
+.section-title h3 {
+    font-size: 2.5rem;
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+/* 타이틀 아래 밑줄 효과 */
+.section-title h3::after {
+    content: '';
+    position: absolute;
+    width: 50%;
+    height: 3px;
+    background-color: var(--primary-orange);
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* 제품 그리드 스타일 */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+    border: 1px solid #eee;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.product-img {
+    height: 200px;
+    width: 70%;
+}
+
+.product-img-placeholder {
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-gray);
+}
+
+.product-info {
+    padding: 25px;
+}
+
+.product-info h4 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--primary-blue);
+}
+
+/* 특징 그리드 스타일 */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.feature-item {
+    background: var(--white);
+    padding: 40px 30px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.icon-box {
+    width: 80px;
+    height: 80px;
+    background-color: rgba(245, 130, 32, 0.1); /* 오렌지색 배경 연하게 */
+    color: var(--primary-orange);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    margin: 0 auto 25px;
+}
+
+.feature-item h4 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+/* 푸터 스타일 */
+footer {
+    background-color: #222;
+    color: #aaa;
+    padding: 60px 0 20px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.footer-logo {
+    max-height: 40px;
+    margin-bottom: 20px;
+}
+
+.footer-links h4 {
+    color: var(--white);
+    margin-bottom: 20px;
+}
+
+.footer-links ul li {
+    margin-bottom: 10px;
+}
+
+.footer-links ul li a:hover {
+    color: var(--primary-orange);
+}
+
+.footer-bottom {
+    padding-top: 20px;
+    border-top: 1px solid #444;
+    font-size: 0.9rem;
+}
+
+/* 반응형 미디어 쿼리 (간단하게) */
+@media (max-width: 768px) {
+    .main-nav, .header-cta {
+        display: none; /* 모바일에서 일단 숨김 (JS로 토글 필요) */
+    }
+
+    .mobile-menu-toggle {
+        display: block;
+    }
+
+    #hero h2 {
+        font-size: 2.5rem;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
